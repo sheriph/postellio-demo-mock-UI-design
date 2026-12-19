@@ -1,0 +1,6 @@
+{
+  "name": "Postellio",
+  "description": "Social media management platform for agencies, creators, and growing brands across Africa and beyond.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
