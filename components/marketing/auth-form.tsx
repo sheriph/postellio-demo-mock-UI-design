@@ -54,51 +54,85 @@ function LoginForm() {
     router.push('/dashboard');
   };
 
+  const handleGoogleLogin = () => {
+    signInDemo('google.demo@postellio.com');
+    notify({
+      tone: 'success',
+      title: 'Signed in with Google (Demo)',
+      description: 'Previewing the Postellio workspace using local demo credentials.',
+    });
+    router.push('/dashboard');
+  };
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-      <div>
-        <FieldLabel htmlFor="login-email">Email address</FieldLabel>
-        <TextInput
-          id="login-email"
-          type="email"
-          autoComplete="email"
-          aria-invalid={Boolean(errors.email)}
-          {...register('email')}
-        />
-        {errors.email ? (
-          <p className="mt-1.5 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.email.message}</p>
-        ) : null}
+    <div className="space-y-5">
+      <button
+        type="button"
+        onClick={handleGoogleLogin}
+        className="inline-flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-[#D8DFE9] bg-white px-4 text-sm font-semibold text-[#142238] transition-colors hover:bg-[#F7F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B61] dark:border-[#2C415F] dark:bg-[#142238] dark:text-white dark:hover:bg-[#20334D] cursor-pointer"
+      >
+        <span
+          aria-hidden="true"
+          className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#E4E8EF] bg-white font-display text-xs font-bold text-[#4285F4] shrink-0"
+        >
+          G
+        </span>
+        <span>Login with Google</span>
+      </button>
+
+      <div className="relative flex items-center gap-3" aria-hidden="true">
+        <span className="h-px flex-1 bg-[#E4E8EF] dark:bg-[#20334D]" />
+        <span className="text-xs font-medium text-[#647082] dark:text-[#96A9C3]">
+          or continue with email
+        </span>
+        <span className="h-px flex-1 bg-[#E4E8EF] dark:bg-[#20334D]" />
       </div>
 
-      <div>
-        <div className="flex items-center justify-between gap-2 mb-1.5">
-          <label htmlFor="login-password" className="text-xs font-semibold text-[#202B3C] dark:text-[#DCE5F2]">
-            Password
-          </label>
-          <Link
-            href="/forgot-password"
-            className="text-xs font-medium text-[#FF6B61] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B61] rounded"
-          >
-            Forgot password?
-          </Link>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+        <div>
+          <FieldLabel htmlFor="login-email">Email address</FieldLabel>
+          <TextInput
+            id="login-email"
+            type="email"
+            autoComplete="email"
+            aria-invalid={Boolean(errors.email)}
+            {...register('email')}
+          />
+          {errors.email ? (
+            <p className="mt-1.5 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.email.message}</p>
+          ) : null}
         </div>
-        <TextInput
-          id="login-password"
-          type="password"
-          autoComplete="current-password"
-          aria-invalid={Boolean(errors.password)}
-          {...register('password')}
-        />
-        {errors.password ? (
-          <p className="mt-1.5 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.password.message}</p>
-        ) : null}
-      </div>
 
-      <Button type="submit" variant="primary" size="lg" className="w-full">
-        <span>Sign in to demo workspace</span>
-        <ArrowRight className="h-4 w-4" />
-      </Button>
-    </form>
+        <div>
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <label htmlFor="login-password" className="text-xs font-semibold text-[#202B3C] dark:text-[#DCE5F2]">
+              Password
+            </label>
+            <Link
+              href="/forgot-password"
+              className="text-xs font-medium text-[#FF6B61] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B61] rounded"
+            >
+              Forgot password?
+            </Link>
+          </div>
+          <TextInput
+            id="login-password"
+            type="password"
+            autoComplete="current-password"
+            aria-invalid={Boolean(errors.password)}
+            {...register('password')}
+          />
+          {errors.password ? (
+            <p className="mt-1.5 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.password.message}</p>
+          ) : null}
+        </div>
+
+        <Button type="submit" variant="primary" size="lg" className="w-full">
+          <span>Sign in to demo workspace</span>
+          <ArrowRight className="h-4 w-4" />
+        </Button>
+      </form>
+    </div>
   );
 }
 

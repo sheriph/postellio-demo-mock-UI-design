@@ -1,23 +1,25 @@
 import React from 'react';
 import Link from 'next/link';
-import { Send } from 'lucide-react';
+import { Mail, MapPin, Send } from 'lucide-react';
 import {
   APP_COPYRIGHT_YEAR,
+  CONTACT_ADDRESS,
   CONTACT_EMAIL_PLACEHOLDER,
   OPERATOR_LEGAL_NAME,
 } from '@/config/pricing';
 
 const PRODUCT_LINKS = [
-  { href: '/features', label: 'Features' },
-  { href: '/pricing', label: 'Pricing' },
+  { href: '/#features', label: 'Features' },
+  { href: '/#how-it-works', label: 'How It Works' },
+  { href: '/#pricing', label: 'Pricing' },
   { href: '/dashboard', label: 'Workspace Preview' },
-  { href: '/register', label: 'Create Account' },
 ];
 
 const COMPANY_LINKS = [
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/#about-contact', label: 'About & Contact' },
   { href: '/login', label: 'Sign In' },
+  { href: '/register', label: 'Create Account' },
 ];
 
 const LEGAL_LINKS = [
@@ -45,15 +47,21 @@ export function MarketingFooter() {
             <p className="max-w-sm text-sm leading-relaxed text-[#5F6B7E] dark:text-[#96A9C3]">
               A focused social media management workspace for marketers, small businesses, and agencies across Africa and worldwide.
             </p>
-            <p className="text-sm text-[#4B5668] dark:text-[#B5C4D8]">
-              Contact:{' '}
-              <a
-                href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}`}
-                className="font-medium text-[#142238] underline decoration-[#D8DFE9] underline-offset-4 hover:decoration-[#FF6B61] dark:text-white dark:decoration-[#2C415F]"
-              >
-                {CONTACT_EMAIL_PLACEHOLDER}
-              </a>
-            </p>
+            <div className="space-y-2 text-sm text-[#4B5668] dark:text-[#B5C4D8]">
+              <p className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-[#FF6B61] shrink-0" />
+                <a
+                  href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}`}
+                  className="font-medium text-[#142238] underline decoration-[#D8DFE9] underline-offset-4 hover:decoration-[#FF6B61] dark:text-white dark:decoration-[#2C415F]"
+                >
+                  {CONTACT_EMAIL_PLACEHOLDER}
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[#FF6B61] shrink-0" />
+                <span>{CONTACT_ADDRESS}</span>
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
@@ -118,7 +126,7 @@ export function MarketingFooter() {
             © {APP_COPYRIGHT_YEAR} Postellio. Operated by {OPERATOR_LEGAL_NAME}.
           </p>
           <p className="text-xs text-[#647082] dark:text-[#96A9C3]">
-            Frontend preview using local sample data.
+            {CONTACT_ADDRESS} · Frontend preview using local sample data.
           </p>
         </div>
       </div>

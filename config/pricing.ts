@@ -1,5 +1,6 @@
 export const OPERATOR_LEGAL_NAME = 'KHASHEF INTEGRATED SOLUTIONS';
-export const CONTACT_EMAIL_PLACEHOLDER = 'hello@postellio.com';
+export const CONTACT_EMAIL_PLACEHOLDER = 'info@postellio.com';
+export const CONTACT_ADDRESS = 'Ikeja, Lagos';
 export const APP_COPYRIGHT_YEAR = '2026';
 
 export interface LaunchPlan {

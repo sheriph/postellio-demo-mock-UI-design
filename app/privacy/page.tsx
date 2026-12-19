@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { MarketingShell } from '@/components/marketing/marketing-shell';
 import {
   APP_COPYRIGHT_YEAR,
+  CONTACT_ADDRESS,
   CONTACT_EMAIL_PLACEHOLDER,
   OPERATOR_LEGAL_NAME,
 } from '@/config/pricing';
@@ -20,7 +21,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-[#647082] dark:text-[#96A9C3]">
-          Last updated: {APP_COPYRIGHT_YEAR} · Operated by {OPERATOR_LEGAL_NAME}
+          Last updated: {APP_COPYRIGHT_YEAR} · Operated by {OPERATOR_LEGAL_NAME} · {CONTACT_ADDRESS}
         </p>
 
         <div className="mt-10 space-y-8 text-sm leading-relaxed text-[#4B5668] dark:text-[#C2CFE1]">
@@ -38,7 +39,7 @@ export default function PrivacyPage() {
               2. Data Controller
             </h2>
             <p>
-              Postellio is operated by {OPERATOR_LEGAL_NAME}. We design workspaces with clear isolation between brands so team content and conversations remain separated.
+              Postellio is operated by {OPERATOR_LEGAL_NAME}, {CONTACT_ADDRESS}. We design workspaces with clear isolation between brands so team content and conversations remain separated.
             </p>
           </section>
 
@@ -62,8 +63,8 @@ export default function PrivacyPage() {
                 className="font-medium text-[#142238] underline dark:text-white"
               >
                 {CONTACT_EMAIL_PLACEHOLDER}
-              </a>
-              .
+              </a>{' '}
+              ({CONTACT_ADDRESS}).
             </p>
           </section>
         </div>

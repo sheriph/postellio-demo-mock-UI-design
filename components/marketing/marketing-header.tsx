@@ -10,10 +10,11 @@ import { usePostellio } from '@/hooks/use-postellio-state';
 import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
-  { href: '/features', label: 'Features' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/#features', hash: '#features', label: 'Features' },
+  { href: '/#how-it-works', hash: '#how-it-works', label: 'How It Works' },
+  { href: '/#pricing', hash: '#pricing', label: 'Pricing' },
+  { href: '/#faq', hash: '#faq', label: 'FAQ' },
+  { href: '/#about-contact', hash: '#about-contact', label: 'About & Contact' },
 ];
 
 export function MarketingLogo({ className }: { className?: string }) {
@@ -40,30 +41,40 @@ export function MarketingHeader() {
   const { isAuthenticated } = usePostellio();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const handleSectionClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    hash: string,
+    closeMenu?: boolean
+  ) => {
+    if (pathname === '/') {
+      const target = document.getElementById(hash.replace('#', ''));
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.replaceState(null, '', hash);
+      }
+    }
+    if (closeMenu) {
+      setMobileOpen(false);
+    }
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-[#E4E8EF] bg-white/90 backdrop-blur-md dark:border-[#20334D] dark:bg-[#0D1626]/90">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-8 min-w-0">
           <MarketingLogo />
           <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={cn(
-                    'rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B61]',
-                    active
-                      ? 'text-[#142238] bg-[#F2F4F8] dark:text-white dark:bg-[#1B2C45]'
-                      : 'text-[#526075] hover:text-[#142238] hover:bg-[#F7F8FA] dark:text-[#B5C4D8] dark:hover:text-white dark:hover:bg-[#142238]'
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleSectionClick(e, link.hash)}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-[#526075] transition-colors hover:text-[#142238] hover:bg-[#F7F8FA] dark:text-[#B5C4D8] dark:hover:text-white dark:hover:bg-[#142238] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B61] whitespace-nowrap"
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
         </div>
 
@@ -130,33 +141,20 @@ export function MarketingHeader() {
                   <Link
                     href="/"
                     onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                      pathname === '/'
-                        ? 'bg-[#F2F4F8] text-[#142238] dark:bg-[#20334D] dark:text-white'
-                        : 'text-[#4B5668] hover:bg-[#F7F8FA] dark:text-[#C2CFE1] dark:hover:bg-[#1B2C45]'
-                    )}
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#4B5668] hover:bg-[#F7F8FA] hover:text-[#142238] dark:text-[#C2CFE1] dark:hover:bg-[#1B2C45] dark:hover:text-white transition-colors"
                   >
                     Home
                   </Link>
-                  {NAV_LINKS.map((link) => {
-                    const active = pathname === link.href;
-                    return (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => setMobileOpen(false)}
-                        className={cn(
-                          'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                          active
-                            ? 'bg-[#F2F4F8] text-[#142238] dark:bg-[#20334D] dark:text-white'
-                            : 'text-[#4B5668] hover:bg-[#F7F8FA] dark:text-[#C2CFE1] dark:hover:bg-[#1B2C45]'
-                        )}
-                      >
-                        {link.label}
-                      </Link>
-                    );
-                  })}
+                  {NAV_LINKS.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) => handleSectionClick(e, link.hash, true)}
+                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#4B5668] hover:bg-[#F7F8FA] hover:text-[#142238] dark:text-[#C2CFE1] dark:hover:bg-[#1B2C45] dark:hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
                 </nav>
 
                 <div className="mt-auto pt-6 border-t border-[#E4E8EF] dark:border-[#20334D] flex flex-col gap-2.5">

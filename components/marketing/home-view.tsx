@@ -7,21 +7,30 @@ import { motion } from 'motion/react';
 import {
   ArrowRight,
   BarChart3,
+  Building2,
   CalendarDays,
   Check,
+  Clock,
   FileBarChart2,
+  FolderKanban,
+  Globe2,
   Layers,
+  Mail,
+  MapPin,
   MessageSquare,
   PenSquare,
   ShieldCheck,
   Sparkles,
-  Globe2,
-  Clock,
-  FolderKanban,
 } from 'lucide-react';
 import { PlatformLabel } from '@/components/shared/platform-badge';
 import { PricingCards } from '@/components/marketing/pricing-cards';
 import { FaqAccordion } from '@/components/marketing/faq-accordion';
+import { ContactForm } from '@/components/marketing/contact-form';
+import {
+  CONTACT_ADDRESS,
+  CONTACT_EMAIL_PLACEHOLDER,
+  OPERATOR_LEGAL_NAME,
+} from '@/config/pricing';
 import { usePostellio } from '@/hooks/use-postellio-state';
 import type { SocialPlatform } from '@/types/postellio';
 import { cn } from '@/lib/utils';
@@ -125,6 +134,15 @@ export function HomeView() {
   const currentShowcase =
     SHOWCASE_TABS.find((t) => t.id === activeTab) ?? SHOWCASE_TABS[0];
 
+  const scrollToSection = (event: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', `#${sectionId}`);
+    }
+  };
+
   return (
     <div>
       {/* Hero Section */}
@@ -169,12 +187,13 @@ export function HomeView() {
                   </Link>
                 )}
 
-                <Link
-                  href="/features"
+                <a
+                  href="#features"
+                  onClick={(e) => scrollToSection(e, 'features')}
                   className="inline-flex h-12 items-center gap-2 rounded-lg border border-[#D8DFE9] bg-white px-5 text-sm font-semibold text-[#142238] transition-colors hover:bg-[#F7F8FA] dark:border-[#2C415F] dark:bg-[#142238] dark:text-[#E6EDF7] dark:hover:bg-[#20334D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B61]"
                 >
                   <span>Explore Features</span>
-                </Link>
+                </a>
               </div>
 
               <p className="text-xs text-[#647082] dark:text-[#96A9C3]">
@@ -293,7 +312,10 @@ export function HomeView() {
       </section>
 
       {/* Core Features — Visually varied bento grid */}
-      <section className="border-t border-[#E4E8EF] bg-white py-20 dark:border-[#20334D] dark:bg-[#101C2F]">
+      <section
+        id="features"
+        className="scroll-mt-16 border-t border-[#E4E8EF] bg-white py-20 dark:border-[#20334D] dark:bg-[#101C2F]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B61]">
@@ -387,19 +409,23 @@ export function HomeView() {
           </div>
 
           <div className="mt-10">
-            <Link
-              href="/features"
+            <a
+              href="#preview"
+              onClick={(e) => scrollToSection(e, 'preview')}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#142238] hover:text-[#FF6B61] dark:text-white dark:hover:text-[#FF6B61] transition-colors"
             >
-              <span>Explore all features in detail</span>
+              <span>See these capabilities inside the workspace</span>
               <ArrowRight className="h-4 w-4" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
 
       {/* How It Works — 5 Steps */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section
+        id="how-it-works"
+        className="scroll-mt-16 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+      >
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B61]">
             How It Works
@@ -428,7 +454,10 @@ export function HomeView() {
       </section>
 
       {/* Product Showcase — Real Browser Screenshots */}
-      <section className="border-y border-[#E4E8EF] bg-[#142238] py-20 text-white dark:border-[#20334D] dark:bg-[#101C2F]">
+      <section
+        id="preview"
+        className="scroll-mt-16 border-y border-[#E4E8EF] bg-[#142238] py-20 text-white dark:border-[#20334D] dark:bg-[#101C2F]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
@@ -536,7 +565,10 @@ export function HomeView() {
       </section>
 
       {/* Pricing Section — Strictly Free & Pro */}
-      <section className="border-t border-[#E4E8EF] bg-white py-20 dark:border-[#20334D] dark:bg-[#101C2F]">
+      <section
+        id="pricing"
+        className="scroll-mt-16 border-t border-[#E4E8EF] bg-white py-20 dark:border-[#20334D] dark:bg-[#101C2F]"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center mb-12">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B61]">
@@ -554,7 +586,10 @@ export function HomeView() {
       </section>
 
       {/* FAQ Section — All 8 exact questions */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section
+        id="faq"
+        className="scroll-mt-16 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+      >
         <div className="mx-auto max-w-2xl text-center mb-12">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B61]">
             Frequently Asked Questions
@@ -564,6 +599,98 @@ export function HomeView() {
           </h2>
         </div>
         <FaqAccordion />
+      </section>
+
+      {/* Combined About & Contact Section */}
+      <section
+        id="about-contact"
+        className="scroll-mt-16 border-t border-[#E4E8EF] bg-white py-20 dark:border-[#20334D] dark:bg-[#101C2F]"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B61]">
+                  About & Contact
+                </p>
+                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#142238] sm:text-4xl dark:text-white text-balance">
+                  Built in Lagos for teams managing brands everywhere
+                </h2>
+                <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#526075] dark:text-[#B5C4D8]">
+                  Postellio is developed and operated by {OPERATOR_LEGAL_NAME} for digital marketers, freelance social media managers, small and medium-sized businesses, and growing agencies.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#526075] dark:text-[#B5C4D8]">
+                  We believe social media teams deserve calm, structured software rooted in local practicality with transparent naira pricing and global product quality. Reach out with questions about multi-brand workflows or our launch plans.
+                </p>
+              </div>
+
+              <div className="space-y-4 border-t border-[#E4E8EF] pt-6 dark:border-[#20334D]">
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F2F4F8] text-[#142238] dark:bg-[#20334D] dark:text-[#FF6B61] shrink-0">
+                    <Mail className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#647082] dark:text-[#96A9C3]">
+                      Email
+                    </p>
+                    <a
+                      href={`mailto:${CONTACT_EMAIL_PLACEHOLDER}`}
+                      className="text-sm font-medium text-[#142238] hover:text-[#FF6B61] dark:text-white transition-colors"
+                    >
+                      {CONTACT_EMAIL_PLACEHOLDER}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F2F4F8] text-[#142238] dark:bg-[#20334D] dark:text-[#FF6B61] shrink-0">
+                    <MapPin className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#647082] dark:text-[#96A9C3]">
+                      Address
+                    </p>
+                    <p className="text-sm font-medium text-[#142238] dark:text-white">
+                      {CONTACT_ADDRESS}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F2F4F8] text-[#142238] dark:bg-[#20334D] dark:text-[#FF6B61] shrink-0">
+                    <Building2 className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#647082] dark:text-[#96A9C3]">
+                      Operated by
+                    </p>
+                    <p className="text-sm font-medium text-[#142238] dark:text-white">
+                      {OPERATOR_LEGAL_NAME}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F2F4F8] text-[#142238] dark:bg-[#20334D] dark:text-[#FF6B61] shrink-0">
+                    <Clock className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#647082] dark:text-[#96A9C3]">
+                      Hours
+                    </p>
+                    <p className="text-sm text-[#4B5668] dark:text-[#B5C4D8]">
+                      Monday – Friday, 9:00 AM – 5:00 PM WAT
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <ContactForm />
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Final CTA */}
@@ -583,12 +710,13 @@ export function HomeView() {
               <span>{isAuthenticated ? 'Go to Dashboard' : 'Start Free Today'}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/contact"
+            <a
+              href="#about-contact"
+              onClick={(e) => scrollToSection(e, 'about-contact')}
               className="inline-flex h-12 items-center rounded-lg border border-white/25 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Talk to Us
-            </Link>
+            </a>
           </div>
         </div>
       </section>

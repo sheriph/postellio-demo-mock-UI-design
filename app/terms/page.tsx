@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { MarketingShell } from '@/components/marketing/marketing-shell';
 import {
   APP_COPYRIGHT_YEAR,
+  CONTACT_ADDRESS,
   CONTACT_EMAIL_PLACEHOLDER,
   OPERATOR_LEGAL_NAME,
 } from '@/config/pricing';
@@ -20,7 +21,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p className="mt-3 text-sm text-[#647082] dark:text-[#96A9C3]">
-          Last updated: {APP_COPYRIGHT_YEAR} · Operated by {OPERATOR_LEGAL_NAME}
+          Last updated: {APP_COPYRIGHT_YEAR} · Operated by {OPERATOR_LEGAL_NAME} · {CONTACT_ADDRESS}
         </p>
 
         <div className="mt-10 space-y-8 text-sm leading-relaxed text-[#4B5668] dark:text-[#C2CFE1]">
@@ -38,7 +39,7 @@ export default function TermsPage() {
               2. Service Operator
             </h2>
             <p>
-              Postellio is provided and operated by {OPERATOR_LEGAL_NAME}. References to “Postellio”, “we”, or “our” refer to {OPERATOR_LEGAL_NAME}.
+              Postellio is provided and operated by {OPERATOR_LEGAL_NAME}, {CONTACT_ADDRESS}. References to “Postellio”, “we”, or “our” refer to {OPERATOR_LEGAL_NAME}.
             </p>
           </section>
 
@@ -71,8 +72,8 @@ export default function TermsPage() {
                 className="font-medium text-[#142238] underline dark:text-white"
               >
                 {CONTACT_EMAIL_PLACEHOLDER}
-              </a>
-              .
+              </a>{' '}
+              ({CONTACT_ADDRESS}).
             </p>
           </section>
         </div>
