@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-navy: #142238;
   --color-navy-surface: #20334d;
@@ -33,6 +35,10 @@
   color-scheme: light;
 }
 
+.dark {
+  color-scheme: dark;
+}
+
 html,
 body {
   background-color: #f7f8fa;
@@ -40,6 +46,12 @@ body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark,
+html.dark body {
+  background-color: #0d1626;
+  color: #e6edf7;
 }
 
 .tabular-nums {
@@ -53,6 +65,10 @@ body {
 @layer base {
   * {
     border-color: #e4e8ef;
+  }
+
+  .dark * {
+    border-color: #263954;
   }
 
   button,

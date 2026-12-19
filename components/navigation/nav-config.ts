@@ -28,7 +28,7 @@ export interface NavItemConfig {
 }
 
 export const PRIMARY_NAV: NavItemConfig[] = [
-  { label: 'Overview', href: '/', icon: LayoutDashboard },
+  { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
   { label: 'Calendar', href: '/calendar', icon: CalendarDays },
   { label: 'Publishing', href: '/publishing', icon: SquarePen },
   { label: 'Analytics', href: '/analytics', icon: BarChart3 },
@@ -57,7 +57,7 @@ export const COMING_SOON_NAV: NavItemConfig[] = [
 ];
 
 export function getPageMetaFromPath(pathname: string): { section: string; title: string } {
-  if (pathname === '/') return { section: 'Workspace', title: 'Overview' };
+  if (pathname === '/' || pathname === '/dashboard') return { section: 'Workspace', title: 'Overview' };
   const all = [...PRIMARY_NAV, ...BRAND_NAV, ...ACCOUNT_NAV, ...COMING_SOON_NAV];
   const exact = all.find((item) => item.href === pathname);
   if (exact) {

@@ -204,7 +204,7 @@ export function ComposerView() {
         <div className="xl:col-span-7 space-y-5 min-w-0">
           {/* Platform selector */}
           <Card className="p-5">
-            <p className="text-xs font-semibold text-[#142238] mb-3">
+            <p className="text-xs font-semibold text-[#142238] dark:text-white mb-3">
               Select target platforms
             </p>
             <div className="flex flex-wrap gap-2">
@@ -220,8 +220,8 @@ export function ComposerView() {
                       className={cn(
                         'inline-flex items-center gap-2 h-10 px-3 rounded-lg border text-xs font-medium transition-colors cursor-pointer',
                         selected
-                          ? 'border-[#142238] bg-[#142238] text-white'
-                          : 'border-[#DCE2EC] bg-white text-[#374151] hover:bg-[#F7F8FA]'
+                          ? 'border-[#142238] bg-[#142238] text-white dark:border-[#FF6B61] dark:bg-[#20334D]'
+                          : 'border-[#DCE2EC] bg-white text-[#374151] hover:bg-[#F7F8FA] dark:border-[#2C415F] dark:bg-[#0D1626] dark:text-[#C2CFE1] dark:hover:bg-[#1B2C45]'
                       )}
                     >
                       <PlatformIcon platform={platform} size="xs" inverted={selected} />
@@ -287,7 +287,7 @@ export function ComposerView() {
                 </Button>
               </div>
               {hashtags.length > 0 ? (
-                <div className="flex flex-wrap gap-x-3 gap-y-1.5 mt-2.5 text-xs font-medium text-[#1D4ED8]">
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5 mt-2.5 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA]">
                   {hashtags.map((tag) => (
                     <button
                       key={tag}
@@ -322,9 +322,9 @@ export function ComposerView() {
             </div>
 
             {/* Media attachment */}
-            <div className="pt-2 border-t border-[#EDF0F5]">
+            <div className="pt-2 border-t border-[#EDF0F5] dark:border-[#263954]">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <p className="text-xs font-semibold text-[#202B3C]">Media attachment</p>
+                <p className="text-xs font-semibold text-[#202B3C] dark:text-[#DCE5F2]">Media attachment</p>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -335,7 +335,7 @@ export function ComposerView() {
                         type: 'unsupported',
                       })
                     }
-                    className="text-xs font-medium text-[#B45309] hover:underline cursor-pointer"
+                    className="text-xs font-medium text-[#B45309] dark:text-[#FBBF24] hover:underline cursor-pointer"
                   >
                     Test unsupported file
                   </button>
@@ -343,7 +343,7 @@ export function ComposerView() {
                     <button
                       type="button"
                       onClick={() => setMediaItem(null)}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#B91C1C] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#B91C1C] dark:text-[#F87171] hover:underline cursor-pointer"
                     >
                       <Trash2 className="w-3 h-3" />
                       <span>Remove</span>
@@ -353,24 +353,24 @@ export function ComposerView() {
               </div>
 
               {mediaItem && mediaItem.type !== 'unsupported' ? (
-                <div className="flex items-center gap-3 p-2.5 rounded-xl border border-[#E4E8EF] bg-[#F7F8FA] mb-3">
+                <div className="flex items-center gap-3 p-2.5 rounded-xl border border-[#E4E8EF] bg-[#F7F8FA] dark:border-[#2C415F] dark:bg-[#0D1626] mb-3">
                   <img
                     src={mediaItem.url}
                     alt={mediaItem.alt}
                     referrerPolicy="no-referrer"
-                    className="w-20 h-16 rounded-lg object-cover border border-[#E4E8EF] shrink-0"
+                    className="w-20 h-16 rounded-lg object-cover border border-[#E4E8EF] dark:border-[#263954] shrink-0"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold text-[#142238] truncate">{mediaItem.alt}</p>
-                    <p className="text-xs text-[#647082] mt-0.5">4:3 JPG · Ready for local preview</p>
+                    <p className="text-xs font-semibold text-[#142238] dark:text-white truncate">{mediaItem.alt}</p>
+                    <p className="text-xs text-[#647082] dark:text-[#96A9C3] mt-0.5">4:3 JPG · Ready for local preview</p>
                   </div>
                 </div>
               ) : mediaItem?.type === 'unsupported' ? (
-                <div className="flex items-center justify-between gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#991B1B] mb-3">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] dark:border-[#7F1D1D] dark:bg-[#7F1D1D]/20 p-3 text-xs text-[#991B1B] dark:text-[#FCA5A5] mb-3">
                   <span>Unsupported file simulated (.psd). Pick a JPG asset below to resolve.</span>
                 </div>
               ) : (
-                <div className="flex items-center gap-2 rounded-lg border border-dashed border-[#CBD3DF] bg-[#F9FAFC] p-4 text-xs text-[#647082] mb-3">
+                <div className="flex items-center gap-2 rounded-lg border border-dashed border-[#CBD3DF] bg-[#F9FAFC] dark:border-[#2C415F] dark:bg-[#0D1626] p-4 text-xs text-[#647082] dark:text-[#96A9C3] mb-3">
                   <ImagePlus className="w-4 h-4 text-[#8993A3]" />
                   <span>No media attached. Select a sample creative below.</span>
                 </div>
@@ -388,7 +388,9 @@ export function ComposerView() {
                       }
                       className={cn(
                         'rounded-lg overflow-hidden border text-left transition-colors cursor-pointer',
-                        active ? 'border-[#FF6B61] ring-2 ring-[#FF6B61]/30' : 'border-[#E4E8EF] hover:border-[#142238]/40'
+                        active
+                          ? 'border-[#FF6B61] ring-2 ring-[#FF6B61]/30'
+                          : 'border-[#E4E8EF] hover:border-[#142238]/40 dark:border-[#2C415F] dark:hover:border-[#96A9C3]'
                       )}
                     >
                       <img
@@ -397,7 +399,7 @@ export function ComposerView() {
                         referrerPolicy="no-referrer"
                         className="w-full h-14 object-cover"
                       />
-                      <span className="block px-2 py-1 text-[11px] font-medium text-[#202B3C] truncate bg-white">
+                      <span className="block px-2 py-1 text-[11px] font-medium text-[#202B3C] truncate bg-white dark:bg-[#0D1626] dark:text-[#E6EDF7]">
                         {item.label}
                       </span>
                     </button>
@@ -411,14 +413,14 @@ export function ComposerView() {
           <Card className="p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-sm font-semibold text-[#142238]">
+                <h2 className="font-display text-sm font-semibold text-[#142238] dark:text-white">
                   Schedule Settings
                 </h2>
-                <p className="text-xs text-[#647082]">
+                <p className="text-xs text-[#647082] dark:text-[#96A9C3]">
                   Default workspace timezone: Africa/Lagos (WAT, UTC+1)
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5F6B7E]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5F6B7E] dark:text-[#96A9C3]">
                 <Globe className="w-3.5 h-3.5" />
                 <span>Africa/Lagos</span>
               </span>
@@ -467,7 +469,7 @@ export function ComposerView() {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E4E8EF]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E4E8EF] dark:border-[#263954]">
               <Button variant="outline" size="md" onClick={() => handleAction('draft')}>
                 <FileEdit className="w-4 h-4" />
                 <span>Save Draft</span>
@@ -491,10 +493,10 @@ export function ComposerView() {
           <Card className="p-5">
             <div className="flex items-center justify-between gap-2 mb-4">
               <div>
-                <h2 className="font-display text-base font-semibold text-[#142238]">
+                <h2 className="font-display text-base font-semibold text-[#142238] dark:text-white">
                   Live Channel Preview
                 </h2>
-                <p className="text-xs text-[#647082]">
+                <p className="text-xs text-[#647082] dark:text-[#96A9C3]">
                   Mock rendering for {selectedBrand.name}
                 </p>
               </div>
@@ -503,7 +505,7 @@ export function ComposerView() {
             <div
               role="tablist"
               aria-label="Preview platform"
-              className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[#F0F3F7] mb-5"
+              className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[#F0F3F7] dark:bg-[#0D1626] mb-5"
             >
               {PREVIEW_PLATFORMS.map((p) => (
                 <button
@@ -515,8 +517,8 @@ export function ComposerView() {
                   className={cn(
                     'py-1.5 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap',
                     previewPlatform === p
-                      ? 'bg-white text-[#142238] shadow-sm'
-                      : 'text-[#647082] hover:text-[#142238]'
+                      ? 'bg-white text-[#142238] shadow-sm dark:bg-[#20334D] dark:text-white'
+                      : 'text-[#647082] hover:text-[#142238] dark:text-[#96A9C3] dark:hover:text-white'
                   )}
                 >
                   {PLATFORM_LABELS[p]}
@@ -552,14 +554,14 @@ export function ComposerView() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-[#E4E8EF] bg-white overflow-hidden">
+              <div className="rounded-xl border border-[#E4E8EF] bg-white dark:border-[#2C415F] dark:bg-[#0D1626] overflow-hidden">
                 <div className="flex items-center gap-2.5 p-3.5">
                   <BrandAvatar brand={selectedBrand} size="sm" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-[#142238] truncate leading-tight">
+                    <p className="text-sm font-semibold text-[#142238] dark:text-white truncate leading-tight">
                       {selectedBrand.name}
                     </p>
-                    <p className="text-[11px] text-[#6C7789] truncate">
+                    <p className="text-[11px] text-[#6C7789] dark:text-[#96A9C3] truncate">
                       {previewPlatform === 'linkedin'
                         ? selectedBrand.industry
                         : `${scheduledDate} · ${scheduledTime} WAT`}
@@ -569,13 +571,13 @@ export function ComposerView() {
                 </div>
 
                 {previewPlatform === 'facebook' || previewPlatform === 'linkedin' ? (
-                  <div className="px-3.5 pb-3 text-sm text-[#202B3C] leading-relaxed whitespace-pre-wrap">
+                  <div className="px-3.5 pb-3 text-sm text-[#202B3C] dark:text-[#E6EDF7] leading-relaxed whitespace-pre-wrap">
                     {caption || 'Your caption preview will appear here.'}
                     {hashtags.length > 0 ? (
-                      <p className="text-xs text-[#1D4ED8] mt-1.5">{hashtags.join(' ')}</p>
+                      <p className="text-xs text-[#1D4ED8] dark:text-[#60A5FA] mt-1.5">{hashtags.join(' ')}</p>
                     ) : null}
                     {linkUrl ? (
-                      <p className="text-xs text-[#0A66C2] mt-1 truncate underline">{linkUrl}</p>
+                      <p className="text-xs text-[#0A66C2] dark:text-[#60A5FA] mt-1 truncate underline">{linkUrl}</p>
                     ) : null}
                   </div>
                 ) : null}
@@ -585,17 +587,17 @@ export function ComposerView() {
                     src={mediaItem.url}
                     alt={mediaItem.alt}
                     referrerPolicy="no-referrer"
-                    className="w-full h-64 object-cover bg-[#F0F3F7]"
+                    className="w-full h-64 object-cover bg-[#F0F3F7] dark:bg-[#142238]"
                   />
                 ) : (
-                  <div className="w-full h-48 bg-[#F0F3F7] flex items-center justify-center text-xs text-[#647082]">
+                  <div className="w-full h-48 bg-[#F0F3F7] dark:bg-[#142238] flex items-center justify-center text-xs text-[#647082] dark:text-[#96A9C3]">
                     No media attached
                   </div>
                 )}
 
                 {previewPlatform === 'instagram' ? (
                   <div className="p-3.5 space-y-2">
-                    <div className="flex items-center justify-between text-[#142238]">
+                    <div className="flex items-center justify-between text-[#142238] dark:text-white">
                       <div className="flex items-center gap-3.5">
                         <Heart className="w-4.5 h-4.5" />
                         <MessageCircle className="w-4.5 h-4.5" />
@@ -603,18 +605,18 @@ export function ComposerView() {
                       </div>
                       <Bookmark className="w-4.5 h-4.5" />
                     </div>
-                    <p className="text-xs text-[#202B3C] leading-relaxed">
-                      <span className="font-semibold text-[#142238] mr-1">
+                    <p className="text-xs text-[#202B3C] dark:text-[#DCE5F2] leading-relaxed">
+                      <span className="font-semibold text-[#142238] dark:text-white mr-1">
                         {selectedBrand.slug}
                       </span>
                       {caption || 'Write a caption to preview it here.'}
                     </p>
                     {hashtags.length > 0 ? (
-                      <p className="text-xs text-[#1D4ED8]">{hashtags.join(' ')}</p>
+                      <p className="text-xs text-[#1D4ED8] dark:text-[#60A5FA]">{hashtags.join(' ')}</p>
                     ) : null}
                   </div>
                 ) : (
-                  <div className="px-3.5 py-2.5 border-t border-[#EDF0F5] flex items-center justify-around text-xs font-medium text-[#5F6B7E]">
+                  <div className="px-3.5 py-2.5 border-t border-[#EDF0F5] dark:border-[#263954] flex items-center justify-around text-xs font-medium text-[#5F6B7E] dark:text-[#96A9C3]">
                     <span className="inline-flex items-center gap-1.5">
                       <ThumbsUp className="w-3.5 h-3.5" /> Like
                     </span>
@@ -629,7 +631,7 @@ export function ComposerView() {
               </div>
             )}
 
-            <p className="text-[11px] text-[#6C7789] mt-3 leading-relaxed">
+            <p className="text-[11px] text-[#6C7789] dark:text-[#96A9C3] mt-3 leading-relaxed">
               Preview only: actual rendering, crops, and publishing permissions vary per platform API.
             </p>
           </Card>

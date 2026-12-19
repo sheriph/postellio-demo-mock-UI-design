@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { DM_Sans, IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { PostellioProvider } from '@/hooks/use-postellio-state';
+import { ThemeProvider } from '@/hooks/use-theme';
 import { ToastProvider } from '@/components/ui/toast-provider';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -28,7 +29,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: 'Postellio — Social Media Management Workspace',
   description:
-    'Social media management platform for agencies, creators, and growing brands across Africa and beyond.',
+    'Your entire social media workflow in one powerful workspace. Plan posts, manage multiple brands, track analytics, and reply to conversations.',
   openGraph: {
     title: 'Postellio — Social Media Management Workspace',
     description:
@@ -43,19 +44,43 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var pref = localStorage.getItem('postellio-theme') || 'light';
+    var resolved = pref === 'system'
+      ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : pref;
+    if (resolved === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.style.colorScheme = 'light';
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         suppressHydrationWarning
-        className="font-sans antialiased bg-[#F7F8FA] text-[#202B3C] min-h-screen"
+        className="font-sans antialiased bg-[#F7F8FA] text-[#202B3C] dark:bg-[#0D1626] dark:text-[#E6EDF7] min-h-screen transition-colors duration-150"
       >
-        <ToastProvider>
-          <PostellioProvider>{children}</PostellioProvider>
-        </ToastProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <PostellioProvider>{children}</PostellioProvider>
+          </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

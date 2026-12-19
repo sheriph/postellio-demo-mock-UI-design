@@ -174,19 +174,19 @@ export function CalendarView() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           {/* Date navigation */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="inline-flex items-center rounded-lg border border-[#D8DFE9] overflow-hidden">
+            <div className="inline-flex items-center rounded-lg border border-[#D8DFE9] dark:border-[#2C415F] overflow-hidden">
               <button
                 type="button"
                 onClick={() => handleNavigate(-1)}
                 aria-label="Previous period"
-                className="h-9 w-9 inline-flex items-center justify-center hover:bg-[#F2F4F8] text-[#142238] cursor-pointer"
+                className="h-9 w-9 inline-flex items-center justify-center hover:bg-[#F2F4F8] text-[#142238] dark:hover:bg-[#20334D] dark:text-[#E6EDF7] cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => setCursorDate(new Date(2026, 11, 19))}
-                className="h-9 px-3 border-x border-[#D8DFE9] text-xs font-semibold text-[#142238] hover:bg-[#F2F4F8] cursor-pointer"
+                className="h-9 px-3 border-x border-[#D8DFE9] dark:border-[#2C415F] text-xs font-semibold text-[#142238] dark:text-[#E6EDF7] hover:bg-[#F2F4F8] dark:hover:bg-[#20334D] cursor-pointer"
               >
                 Today
               </button>
@@ -194,12 +194,12 @@ export function CalendarView() {
                 type="button"
                 onClick={() => handleNavigate(1)}
                 aria-label="Next period"
-                className="h-9 w-9 inline-flex items-center justify-center hover:bg-[#F2F4F8] text-[#142238] cursor-pointer"
+                className="h-9 w-9 inline-flex items-center justify-center hover:bg-[#F2F4F8] text-[#142238] dark:hover:bg-[#20334D] dark:text-[#E6EDF7] cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
-            <h2 className="font-display text-base font-semibold text-[#142238] ml-1">
+            <h2 className="font-display text-base font-semibold text-[#142238] dark:text-white ml-1">
               {headerLabel}
             </h2>
           </div>
@@ -236,7 +236,7 @@ export function CalendarView() {
             <div
               role="tablist"
               aria-label="Calendar view mode"
-              className="inline-flex items-center p-0.5 rounded-lg bg-[#F0F3F7]"
+              className="inline-flex items-center p-0.5 rounded-lg bg-[#F0F3F7] dark:bg-[#0D1626]"
             >
               {(['month', 'week', 'day'] as CalendarViewMode[]).map((mode) => (
                 <button
@@ -248,8 +248,8 @@ export function CalendarView() {
                   className={cn(
                     'px-3 py-1.5 text-xs font-medium rounded-md capitalize transition-colors cursor-pointer',
                     viewMode === mode
-                      ? 'bg-white text-[#142238] shadow-sm'
-                      : 'text-[#647082] hover:text-[#142238]'
+                      ? 'bg-white text-[#142238] shadow-sm dark:bg-[#20334D] dark:text-white'
+                      : 'text-[#647082] hover:text-[#142238] dark:text-[#96A9C3] dark:hover:text-white'
                   )}
                 >
                   {mode}
@@ -265,11 +265,11 @@ export function CalendarView() {
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <div className="min-w-[760px]">
-              <div className="grid grid-cols-7 border-b border-[#E4E8EF] bg-[#F7F8FA]">
+              <div className="grid grid-cols-7 border-b border-[#E4E8EF] dark:border-[#263954] bg-[#F7F8FA] dark:bg-[#0D1626]">
                 {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
                   <div
                     key={d}
-                    className="px-3 py-2.5 text-xs font-semibold text-[#5F6B7E] border-r last:border-r-0 border-[#E4E8EF]"
+                    className="px-3 py-2.5 text-xs font-semibold text-[#5F6B7E] dark:text-[#96A9C3] border-r last:border-r-0 border-[#E4E8EF] dark:border-[#263954]"
                   >
                     {d}
                   </div>
@@ -297,9 +297,9 @@ export function CalendarView() {
                         handleDropOnDay(day);
                       }}
                       className={cn(
-                        'min-h-[124px] p-2 border-r border-b border-[#EDF0F5] transition-colors',
-                        !inCurrentMonth && 'bg-[#FAFBFD]',
-                        isDropTarget && 'bg-[#FFF0EE] ring-2 ring-inset ring-[#FF6B61]'
+                        'min-h-[124px] p-2 border-r border-b border-[#EDF0F5] dark:border-[#20334D] transition-colors',
+                        !inCurrentMonth && 'bg-[#FAFBFD] dark:bg-[#101C2F]',
+                        isDropTarget && 'bg-[#FFF0EE] dark:bg-[#FF6B61]/15 ring-2 ring-inset ring-[#FF6B61]'
                       )}
                     >
                       <div className="flex items-center justify-between mb-1.5">
@@ -309,14 +309,14 @@ export function CalendarView() {
                             isToday
                               ? 'bg-[#FF6B61] text-white'
                               : inCurrentMonth
-                                ? 'text-[#202B3C]'
-                                : 'text-[#A0AAB8]'
+                                ? 'text-[#202B3C] dark:text-[#E6EDF7]'
+                                : 'text-[#A0AAB8] dark:text-[#556B8A]'
                           )}
                         >
                           {format(day, 'd')}
                         </span>
                         {dayPosts.length > 0 ? (
-                          <span className="text-[11px] text-[#8993A3] tabular-nums">
+                          <span className="text-[11px] text-[#8993A3] dark:text-[#96A9C3] tabular-nums">
                             {dayPosts.length}
                           </span>
                         ) : null}
@@ -334,7 +334,7 @@ export function CalendarView() {
                               setDropTargetKey(null);
                             }}
                             onClick={() => openPostPreview(post)}
-                            className="w-full text-left rounded-lg border border-[#E4E8EF] bg-white hover:border-[#142238]/30 hover:bg-[#F9FAFC] p-1.5 transition-colors cursor-pointer"
+                            className="w-full text-left rounded-lg border border-[#E4E8EF] bg-white hover:border-[#142238]/30 hover:bg-[#F9FAFC] dark:border-[#2C415F] dark:bg-[#1B2C45] dark:hover:bg-[#223654] p-1.5 transition-colors cursor-pointer"
                           >
                             <div className="flex items-center justify-between gap-1">
                               <div className="flex items-center gap-1 min-w-0">
@@ -344,13 +344,13 @@ export function CalendarView() {
                                     STATUS_DOT_COLOR[post.status]
                                   )}
                                 />
-                                <span className="text-[11px] font-mono text-[#647082] tabular-nums">
+                                <span className="text-[11px] font-mono text-[#647082] dark:text-[#B5C4D8] tabular-nums">
                                   {formatShortTime(post.scheduledFor)}
                                 </span>
                               </div>
                               <PlatformIcon platform={post.platforms[0]} size="xs" />
                             </div>
-                            <p className="text-xs font-medium text-[#142238] truncate mt-1">
+                            <p className="text-xs font-medium text-[#142238] dark:text-white truncate mt-1">
                               {post.title}
                             </p>
                           </button>
@@ -380,19 +380,19 @@ export function CalendarView() {
                   isToday && 'ring-1 ring-[#FF6B61]'
                 )}
               >
-                <div className="flex items-baseline justify-between pb-2.5 mb-2.5 border-b border-[#E4E8EF]">
-                  <span className="text-xs font-medium text-[#647082]">{format(day, 'EEE')}</span>
+                <div className="flex items-baseline justify-between pb-2.5 mb-2.5 border-b border-[#E4E8EF] dark:border-[#263954]">
+                  <span className="text-xs font-medium text-[#647082] dark:text-[#96A9C3]">{format(day, 'EEE')}</span>
                   <span
                     className={cn(
                       'text-sm font-display font-semibold tabular-nums',
-                      isToday ? 'text-[#FF6B61]' : 'text-[#142238]'
+                      isToday ? 'text-[#FF6B61]' : 'text-[#142238] dark:text-white'
                     )}
                   >
                     {format(day, 'd')}
                   </span>
                 </div>
                 {dayPosts.length === 0 ? (
-                  <p className="text-xs text-[#A0AAB8] py-4 text-center">No posts</p>
+                  <p className="text-xs text-[#A0AAB8] dark:text-[#6C82A0] py-4 text-center">No posts</p>
                 ) : (
                   <div className="space-y-2">
                     {dayPosts.map((post) => (
@@ -400,15 +400,15 @@ export function CalendarView() {
                         key={post.id}
                         type="button"
                         onClick={() => openPostPreview(post)}
-                        className="w-full text-left rounded-lg border border-[#E4E8EF] bg-[#F9FAFC] hover:bg-white p-2.5 transition-colors cursor-pointer"
+                        className="w-full text-left rounded-lg border border-[#E4E8EF] bg-[#F9FAFC] hover:bg-white dark:border-[#2C415F] dark:bg-[#0D1626] dark:hover:bg-[#1B2C45] p-2.5 transition-colors cursor-pointer"
                       >
                         <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-[11px] font-mono text-[#647082] tabular-nums">
+                          <span className="text-[11px] font-mono text-[#647082] dark:text-[#96A9C3] tabular-nums">
                             {formatShortTime(post.scheduledFor)}
                           </span>
                           <PlatformIcon platform={post.platforms[0]} size="xs" />
                         </div>
-                        <p className="text-xs font-semibold text-[#142238] line-clamp-2">
+                        <p className="text-xs font-semibold text-[#142238] dark:text-white line-clamp-2">
                           {post.title}
                         </p>
                         <div className="mt-1.5">
@@ -443,7 +443,7 @@ export function CalendarView() {
               }
             />
           ) : (
-            <div className="divide-y divide-[#EDF0F5]">
+            <div className="divide-y divide-[#EDF0F5] dark:divide-[#20334D]">
               {activeDayPosts
                 .sort((a, b) => new Date(a.scheduledFor).getTime() - new Date(b.scheduledFor).getTime())
                 .map((post) => (
@@ -451,7 +451,7 @@ export function CalendarView() {
                     key={post.id}
                     className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center gap-4"
                   >
-                    <div className="sm:w-20 shrink-0 text-xs font-mono font-semibold text-[#142238] tabular-nums">
+                    <div className="sm:w-20 shrink-0 text-xs font-mono font-semibold text-[#142238] dark:text-white tabular-nums">
                       {formatShortTime(post.scheduledFor)}
                     </div>
                     {post.media?.[0] ? (
@@ -459,20 +459,20 @@ export function CalendarView() {
                         src={post.media[0].url}
                         alt={post.media[0].alt}
                         referrerPolicy="no-referrer"
-                        className="w-20 h-16 rounded-lg object-cover border border-[#E4E8EF] shrink-0"
+                        className="w-20 h-16 rounded-lg object-cover border border-[#E4E8EF] dark:border-[#263954] shrink-0"
                       />
                     ) : null}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-[#142238]">{post.title}</h3>
+                        <h3 className="text-sm font-semibold text-[#142238] dark:text-white">{post.title}</h3>
                         <PostStatusBadge status={post.status} />
                       </div>
-                      <p className="text-xs text-[#647082] line-clamp-2 mt-1">{post.caption}</p>
+                      <p className="text-xs text-[#647082] dark:text-[#96A9C3] line-clamp-2 mt-1">{post.caption}</p>
                       <div className="flex items-center gap-1.5 mt-2">
                         {post.platforms.map((p) => (
                           <PlatformIcon key={p} platform={p} size="xs" />
                         ))}
-                        <span className="text-xs text-[#6C7789] ml-1">· {post.authorName}</span>
+                        <span className="text-xs text-[#6C7789] dark:text-[#96A9C3] ml-1">· {post.authorName}</span>
                       </div>
                     </div>
                     <Button variant="outline" size="sm" onClick={() => openPostPreview(post)}>
@@ -486,15 +486,15 @@ export function CalendarView() {
       ) : null}
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-5 text-xs text-[#5F6B7E]">
-        <span className="font-medium text-[#142238]">Status key:</span>
+      <div className="flex flex-wrap items-center gap-5 text-xs text-[#5F6B7E] dark:text-[#96A9C3]">
+        <span className="font-medium text-[#142238] dark:text-white">Status key:</span>
         {(['scheduled', 'published', 'draft', 'failed'] as PostStatus[]).map((s) => (
           <span key={s} className="inline-flex items-center gap-1.5 capitalize">
             <span className={cn('w-2 h-2 rounded-full', STATUS_DOT_COLOR[s])} />
             <span>{s}</span>
           </span>
         ))}
-        <span className="text-[#8993A3]">· Tip: Drag post chips between days in Month view</span>
+        <span className="text-[#8993A3] dark:text-[#8CA0BC]">· Tip: Drag post chips between days in Month view</span>
       </div>
 
       {/* Post detail & reschedule modal */}
@@ -542,15 +542,15 @@ export function CalendarView() {
             ) : null}
 
             <div>
-              <p className="text-sm text-[#202B3C] leading-relaxed whitespace-pre-wrap">
+              <p className="text-sm text-[#202B3C] dark:text-[#E6EDF7] leading-relaxed whitespace-pre-wrap">
                 {activePost.caption}
               </p>
               {activePost.hashtags.length > 0 ? (
-                <p className="text-xs text-[#1D4ED8] mt-2">{activePost.hashtags.join(' ')}</p>
+                <p className="text-xs text-[#1D4ED8] dark:text-[#60A5FA] mt-2">{activePost.hashtags.join(' ')}</p>
               ) : null}
             </div>
 
-            <div className="pt-4 border-t border-[#E4E8EF] grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div className="pt-4 border-t border-[#E4E8EF] dark:border-[#263954] grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
               <div>
                 <FieldLabel htmlFor="reschedule-date">Reschedule date (local preview)</FieldLabel>
                 <input
@@ -558,7 +558,7 @@ export function CalendarView() {
                   type="date"
                   value={rescheduleDateInput}
                   onChange={(e) => setRescheduleDateInput(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-[#D8DFE9] px-3 text-sm text-[#202B3C]"
+                  className="h-10 w-full rounded-lg border border-[#D8DFE9] bg-white px-3 text-sm text-[#202B3C] dark:border-[#2C415F] dark:bg-[#0D1626] dark:text-[#E6EDF7]"
                 />
               </div>
               <div className="flex items-center gap-2">
@@ -586,11 +586,11 @@ export function CalendarView() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E4E8EF]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E4E8EF] dark:border-[#263954]">
               <Button
                 variant="outline"
                 size="sm"
-                className="text-[#B91C1C] border-[#FECACA] hover:bg-[#FEF2F2]"
+                className="text-[#B91C1C] border-[#FECACA] hover:bg-[#FEF2F2] dark:text-[#FCA5A5] dark:border-[#7F1D1D] dark:hover:bg-[#7F1D1D]/20"
                 onClick={() => setConfirmDeleteOpen(true)}
               >
                 <Trash2 className="w-3.5 h-3.5" />

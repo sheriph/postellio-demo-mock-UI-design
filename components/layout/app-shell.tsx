@@ -17,7 +17,7 @@ import { AppHeader } from '@/components/layout/app-header';
 import { cn } from '@/lib/utils';
 
 const MOBILE_TABS = [
-  { label: 'Overview', href: '/', icon: LayoutDashboard },
+  { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
   { label: 'Calendar', href: '/calendar', icon: CalendarDays },
   { label: 'Compose', href: '/publishing', icon: SquarePen },
   { label: 'Inbox', href: '/inbox', icon: Inbox },
@@ -35,7 +35,7 @@ export function AppShell({
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen w-full flex bg-[#F7F8FA]">
+    <div className="min-h-screen w-full flex bg-[#F7F8FA] dark:bg-[#0D1626] transition-colors">
       {/* Desktop persistent sidebar */}
       <div className="hidden lg:block sticky top-0 h-screen">
         <AppSidebar />
@@ -79,10 +79,13 @@ export function AppShell({
         {/* Subtle mobile bottom nav (<= 60px, well under 15% mobile sticky cap) */}
         <nav
           aria-label="Mobile quick navigation"
-          className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-15 bg-white border-t border-[#E4E8EF] grid grid-cols-5"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-15 bg-white border-t border-[#E4E8EF] dark:bg-[#101C2F] dark:border-[#263954] grid grid-cols-5"
         >
           {MOBILE_TABS.map((tab) => {
-            const active = tab.href === '/' ? pathname === '/' : pathname.startsWith(tab.href);
+            const active =
+              tab.href === '/dashboard'
+                ? pathname === '/dashboard' || pathname === '/'
+                : pathname.startsWith(tab.href);
             const Icon = tab.icon;
             return (
               <Link
@@ -90,7 +93,9 @@ export function AppShell({
                 href={tab.href}
                 className={cn(
                   'flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors',
-                  active ? 'text-[#FF6B61]' : 'text-[#647082]'
+                  active
+                    ? 'text-[#FF6B61]'
+                    : 'text-[#647082] dark:text-[#96A9C3]'
                 )}
               >
                 <Icon className="w-4.5 h-4.5" />

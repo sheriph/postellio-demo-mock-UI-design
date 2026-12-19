@@ -19,11 +19,11 @@ import { PLATFORM_LABELS } from '@/lib/postellio-logic';
 import { cn } from '@/lib/utils';
 
 const PLATFORM_STYLES: Record<SocialPlatform, { bg: string; fg: string; icon: React.ComponentType<{ className?: string }> }> = {
-  instagram: { bg: 'bg-[#FDF2F8]', fg: 'text-[#C13584]', icon: Instagram },
-  facebook: { bg: 'bg-[#EFF6FF]', fg: 'text-[#1877F2]', icon: Facebook },
-  tiktok: { bg: 'bg-[#EEF1F6]', fg: 'text-[#142238]', icon: Music2 },
-  linkedin: { bg: 'bg-[#EFF6FF]', fg: 'text-[#0A66C2]', icon: Linkedin },
-  youtube: { bg: 'bg-[#FEF2F2]', fg: 'text-[#DC2626]', icon: Youtube },
+  instagram: { bg: 'bg-[#FDF2F8] dark:bg-[#C13584]/20', fg: 'text-[#C13584] dark:text-[#F472B6]', icon: Instagram },
+  facebook: { bg: 'bg-[#EFF6FF] dark:bg-[#1877F2]/20', fg: 'text-[#1877F2] dark:text-[#60A5FA]', icon: Facebook },
+  tiktok: { bg: 'bg-[#EEF1F6] dark:bg-white/10', fg: 'text-[#142238] dark:text-[#E6EDF7]', icon: Music2 },
+  linkedin: { bg: 'bg-[#EFF6FF] dark:bg-[#0A66C2]/20', fg: 'text-[#0A66C2] dark:text-[#60A5FA]', icon: Linkedin },
+  youtube: { bg: 'bg-[#FEF2F2] dark:bg-[#DC2626]/20', fg: 'text-[#DC2626] dark:text-[#F87171]', icon: Youtube },
 };
 
 export function PlatformIcon({
@@ -81,7 +81,7 @@ export function PlatformLabel({
   const cfg = PLATFORM_STYLES[platform];
   const Icon = cfg.icon;
   return (
-    <span className={cn('inline-flex items-center gap-1.5 text-xs font-medium text-[#374151]', className)}>
+    <span className={cn('inline-flex items-center gap-1.5 text-xs font-medium text-[#374151] dark:text-[#DCE5F2]', className)}>
       <Icon className={cn('w-3.5 h-3.5 shrink-0', cfg.fg)} />
       <span>{PLATFORM_LABELS[platform]}</span>
     </span>
@@ -128,10 +128,10 @@ export function PostStatusBadge({ status }: { status: PostStatus }) {
     PostStatus,
     { label: string; color: string; icon: React.ComponentType<{ className?: string }> }
   > = {
-    published: { label: 'Published', color: 'text-[#15803D]', icon: CheckCircle2 },
-    scheduled: { label: 'Scheduled', color: 'text-[#1D4ED8]', icon: Clock },
-    draft: { label: 'Draft', color: 'text-[#5F6B7E]', icon: FileEdit },
-    failed: { label: 'Failed', color: 'text-[#B91C1C]', icon: AlertCircle },
+    published: { label: 'Published', color: 'text-[#15803D] dark:text-[#4ADE80]', icon: CheckCircle2 },
+    scheduled: { label: 'Scheduled', color: 'text-[#1D4ED8] dark:text-[#60A5FA]', icon: Clock },
+    draft: { label: 'Draft', color: 'text-[#5F6B7E] dark:text-[#96A9C3]', icon: FileEdit },
+    failed: { label: 'Failed', color: 'text-[#B91C1C] dark:text-[#F87171]', icon: AlertCircle },
   };
   const item = config[status];
   const Icon = item.icon;
@@ -148,10 +148,10 @@ export function ConnectionStatusBadge({ status }: { status: ConnectionStatus }) 
     ConnectionStatus,
     { label: string; color: string; icon: React.ComponentType<{ className?: string }> }
   > = {
-    connected: { label: 'Connected', color: 'text-[#15803D]', icon: CheckCircle2 },
-    needs_attention: { label: 'Needs attention', color: 'text-[#B45309]', icon: AlertTriangle },
-    expired: { label: 'Expired', color: 'text-[#B91C1C]', icon: AlertCircle },
-    disconnected: { label: 'Disconnected', color: 'text-[#647082]', icon: Plug },
+    connected: { label: 'Connected', color: 'text-[#15803D] dark:text-[#4ADE80]', icon: CheckCircle2 },
+    needs_attention: { label: 'Needs attention', color: 'text-[#B45309] dark:text-[#FBBF24]', icon: AlertTriangle },
+    expired: { label: 'Expired', color: 'text-[#B91C1C] dark:text-[#F87171]', icon: AlertCircle },
+    disconnected: { label: 'Disconnected', color: 'text-[#647082] dark:text-[#96A9C3]', icon: Plug },
   };
   const item = config[status];
   const Icon = item.icon;

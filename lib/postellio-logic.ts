@@ -61,10 +61,11 @@ export function formatDeltaPercent(value: number): string {
 }
 
 export function formatCurrency(amount: number, currency: 'NGN' | 'USD'): string {
+  const formatted = amount.toLocaleString('en-US');
   if (currency === 'NGN') {
-    return `₦${amount.toLocaleString('en-NG')}`;
+    return `₦${formatted}`;
   }
-  return `$${amount.toLocaleString('en-US')}`;
+  return `$${formatted}`;
 }
 
 export function normalizeHashtag(raw: string): string {
@@ -203,26 +204,34 @@ export function computePostStatusCounts(posts: Post[], brandId: string): Record<
 
 export function buildDateKey(dateInput: Date | string): string {
   const d = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Lagos',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(d);
+  const year = parts.find((p) => p.type === 'year')?.value ?? '2026';
+  const month = parts.find((p) => p.type === 'month')?.value ?? '01';
+  const day = parts.find((p) => p.type === 'day')?.value ?? '01';
   return `${year}-${month}-${day}`;
 }
 
 export function formatShortDate(iso: string): string {
   const d = new Date(iso);
-  return d.toLocaleDateString('en-GB', {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Lagos',
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-  });
+  }).format(d);
 }
 
 export function formatShortTime(iso: string): string {
   const d = new Date(iso);
-  return d.toLocaleTimeString('en-GB', {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Lagos',
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
-  });
+  }).format(d);
 }

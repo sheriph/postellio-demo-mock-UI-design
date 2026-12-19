@@ -171,9 +171,9 @@ export function BrandsView() {
               </div>
 
               <div className="p-5 flex-1 flex flex-col gap-4">
-                <p className="text-sm text-[#4B5668] leading-relaxed">{brand.description}</p>
+                <p className="text-sm text-[#4B5668] dark:text-[#B5C4D8] leading-relaxed">{brand.description}</p>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#647082] pt-3 border-t border-[#EDF0F5]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#647082] dark:text-[#96A9C3] pt-3 border-t border-[#EDF0F5] dark:border-[#263954]">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-[#8993A3]" />
                     {brand.location}
@@ -281,7 +281,7 @@ export function BrandsView() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-[#202B3C] mb-2">Avatar color</p>
+            <p className="text-xs font-semibold text-[#202B3C] dark:text-[#DCE5F2] mb-2">Avatar color</p>
             <div className="flex items-center gap-2">
               {COLOR_SWATCHES.map((hex) => (
                 <button
@@ -292,14 +292,14 @@ export function BrandsView() {
                   style={{ backgroundColor: hex }}
                   className={cn(
                     'w-8 h-8 rounded-lg transition-transform cursor-pointer',
-                    avatarBg === hex && 'ring-2 ring-offset-2 ring-[#142238] scale-105'
+                    avatarBg === hex && 'ring-2 ring-offset-2 ring-[#142238] dark:ring-[#FF6B61] dark:ring-offset-[#142238] scale-105'
                   )}
                 />
               ))}
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#E4E8EF]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#E4E8EF] dark:border-[#263954]">
             <Button variant="outline" size="md" onClick={() => setFormOpen(false)}>
               Cancel
             </Button>
@@ -325,20 +325,20 @@ export function BrandsView() {
             <div className="flex items-center gap-3">
               <BrandAvatar brand={detailBrand} size="lg" />
               <div>
-                <p className="font-semibold text-[#142238]">{detailBrand.tagline}</p>
-                <p className="text-xs text-[#647082]">{detailBrand.location} · {detailBrand.timezone}</p>
+                <p className="font-semibold text-[#142238] dark:text-white">{detailBrand.tagline}</p>
+                <p className="text-xs text-[#647082] dark:text-[#96A9C3]">{detailBrand.location} · {detailBrand.timezone}</p>
               </div>
             </div>
-            <p className="text-[#4B5668] leading-relaxed">{detailBrand.description}</p>
-            <div className="space-y-2 pt-3 border-t border-[#EDF0F5] text-xs">
-              <p><span className="font-semibold text-[#142238]">Audience:</span> {detailBrand.targetAudience}</p>
-              <p><span className="font-semibold text-[#142238]">Voice &amp; Tone:</span> {detailBrand.voiceTone}</p>
+            <p className="text-[#4B5668] dark:text-[#B5C4D8] leading-relaxed">{detailBrand.description}</p>
+            <div className="space-y-2 pt-3 border-t border-[#EDF0F5] dark:border-[#263954] text-xs text-[#4B5668] dark:text-[#B5C4D8]">
+              <p><span className="font-semibold text-[#142238] dark:text-white">Audience:</span> {detailBrand.targetAudience}</p>
+              <p><span className="font-semibold text-[#142238] dark:text-white">Voice &amp; Tone:</span> {detailBrand.voiceTone}</p>
               <p className="inline-flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-[#8993A3]" />
                 <span>{detailBrand.website}</span>
               </p>
             </div>
-            <div className="flex justify-end pt-3 border-t border-[#EDF0F5]">
+            <div className="flex justify-end pt-3 border-t border-[#EDF0F5] dark:border-[#263954]">
               <Button variant="primary" size="sm" onClick={() => setDetailBrand(null)}>
                 Close
               </Button>

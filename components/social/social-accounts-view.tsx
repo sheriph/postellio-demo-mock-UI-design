@@ -81,10 +81,10 @@ export function SocialAccountsView() {
               <div className="flex items-center gap-3 min-w-0">
                 <PlatformIcon platform={account.platform} size="lg" />
                 <div className="min-w-0">
-                  <h2 className="font-display text-base font-semibold text-[#142238] truncate">
+                  <h2 className="font-display text-base font-semibold text-[#142238] dark:text-white truncate">
                     {account.accountName}
                   </h2>
-                  <p className="text-xs text-[#647082] truncate">
+                  <p className="text-xs text-[#647082] dark:text-[#96A9C3] truncate">
                     {PLATFORM_LABELS[account.platform]} · {account.handle}
                   </p>
                 </div>
@@ -93,28 +93,28 @@ export function SocialAccountsView() {
             </div>
 
             {account.statusNote ? (
-              <div className="flex items-start gap-2 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs text-[#92400E]">
+              <div className="flex items-start gap-2 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] dark:border-[#92400E]/60 dark:bg-[#92400E]/15 p-3 text-xs text-[#92400E] dark:text-[#FCD34D]">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{account.statusNote}</span>
               </div>
             ) : null}
 
-            <div className="grid grid-cols-2 gap-3 py-3 border-y border-[#EDF0F5] text-xs">
+            <div className="grid grid-cols-2 gap-3 py-3 border-y border-[#EDF0F5] dark:border-[#263954] text-xs">
               <div>
-                <p className="text-[#6C7789]">Followers</p>
-                <p className="font-display text-lg font-semibold text-[#142238] tabular-nums mt-0.5">
+                <p className="text-[#6C7789] dark:text-[#96A9C3]">Followers</p>
+                <p className="font-display text-lg font-semibold text-[#142238] dark:text-white tabular-nums mt-0.5">
                   {account.followers > 0 ? formatCompactNumber(account.followers) : '—'}
                 </p>
               </div>
               <div>
-                <p className="text-[#6C7789]">Last synced</p>
-                <p className="font-medium text-[#202B3C] mt-1.5">{account.lastSyncedAt}</p>
+                <p className="text-[#6C7789] dark:text-[#96A9C3]">Last synced</p>
+                <p className="font-medium text-[#202B3C] dark:text-[#E6EDF7] mt-1.5">{account.lastSyncedAt}</p>
               </div>
             </div>
 
             {/* Platform-specific capabilities */}
             <div>
-              <p className="text-xs font-semibold text-[#142238] mb-2">
+              <p className="text-xs font-semibold text-[#142238] dark:text-white mb-2">
                 Supported capabilities
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -125,16 +125,16 @@ export function SocialAccountsView() {
                     title={cap.note}
                   >
                     {cap.available ? (
-                      <Check className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-[#15803D] dark:text-[#4ADE80] shrink-0 mt-0.5" />
                     ) : (
-                      <Minus className="w-3.5 h-3.5 text-[#A0AAB8] shrink-0 mt-0.5" />
+                      <Minus className="w-3.5 h-3.5 text-[#A0AAB8] dark:text-[#647B99] shrink-0 mt-0.5" />
                     )}
                     <div className="min-w-0">
-                      <p className={cap.available ? 'text-[#202B3C] font-medium' : 'text-[#8993A3]'}>
+                      <p className={cap.available ? 'text-[#202B3C] dark:text-[#E6EDF7] font-medium' : 'text-[#8993A3] dark:text-[#8CA0BC]'}>
                         {cap.label}
                       </p>
                       {cap.note ? (
-                        <p className="text-[11px] text-[#8993A3] truncate">{cap.note}</p>
+                        <p className="text-[11px] text-[#8993A3] dark:text-[#8CA0BC] truncate">{cap.note}</p>
                       ) : null}
                     </div>
                   </div>
@@ -163,7 +163,7 @@ export function SocialAccountsView() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="text-[#B91C1C] border-[#FECACA] hover:bg-[#FEF2F2]"
+                    className="text-[#B91C1C] border-[#FECACA] hover:bg-[#FEF2F2] dark:text-[#FCA5A5] dark:border-[#7F1D1D] dark:hover:bg-[#7F1D1D]/20"
                     onClick={() => setDisconnectTarget(account)}
                   >
                     <Unplug className="w-3.5 h-3.5" />
@@ -234,7 +234,7 @@ export function SocialAccountsView() {
               placeholder="@yourbrand"
             />
           </div>
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#E4E8EF]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#E4E8EF] dark:border-[#263954]">
             <Button variant="outline" size="md" onClick={() => setConnectOpen(false)}>
               Cancel
             </Button>

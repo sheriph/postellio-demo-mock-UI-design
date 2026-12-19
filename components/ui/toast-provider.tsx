@@ -64,31 +64,31 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 className={cn(
-                  'pointer-events-auto flex items-start gap-3 rounded-xl border bg-white px-4 py-3 shadow-lg',
-                  t.tone === 'success' && 'border-[#BBF7D0]',
-                  t.tone === 'error' && 'border-[#FECACA]',
-                  t.tone === 'info' && 'border-[#E4E8EF]'
+                  'pointer-events-auto flex items-start gap-3 rounded-xl border bg-white px-4 py-3 shadow-lg dark:bg-[#142238]',
+                  t.tone === 'success' && 'border-[#BBF7D0] dark:border-[#166534]',
+                  t.tone === 'error' && 'border-[#FECACA] dark:border-[#7F1D1D]',
+                  t.tone === 'info' && 'border-[#E4E8EF] dark:border-[#2C415F]'
                 )}
               >
                 <Icon
                   className={cn(
                     'w-4 h-4 mt-0.5 shrink-0',
-                    t.tone === 'success' && 'text-[#15803D]',
-                    t.tone === 'error' && 'text-[#B91C1C]',
-                    t.tone === 'info' && 'text-[#142238]'
+                    t.tone === 'success' && 'text-[#15803D] dark:text-[#4ADE80]',
+                    t.tone === 'error' && 'text-[#B91C1C] dark:text-[#F87171]',
+                    t.tone === 'info' && 'text-[#142238] dark:text-[#FF6B61]'
                   )}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-[#202B3C] leading-snug">{t.title}</p>
+                  <p className="text-sm font-medium text-[#202B3C] dark:text-white leading-snug">{t.title}</p>
                   {t.description ? (
-                    <p className="text-xs text-[#647082] mt-0.5 leading-relaxed">{t.description}</p>
+                    <p className="text-xs text-[#647082] dark:text-[#B5C4D8] mt-0.5 leading-relaxed">{t.description}</p>
                   ) : null}
                 </div>
                 <button
                   type="button"
                   onClick={() => dismiss(t.id)}
                   aria-label="Dismiss notification"
-                  className="text-[#8993A3] hover:text-[#202B3C] p-0.5 rounded transition-colors shrink-0"
+                  className="text-[#8993A3] hover:text-[#202B3C] dark:hover:text-white p-0.5 rounded transition-colors shrink-0"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>

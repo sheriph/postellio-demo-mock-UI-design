@@ -45,10 +45,10 @@ function ToggleRow({
   onCheckedChange: (val: boolean) => void;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 py-4 border-b border-[#EDF0F5] last:border-b-0">
+    <div className="flex items-start justify-between gap-4 py-4 border-b border-[#EDF0F5] dark:border-[#263954] last:border-b-0">
       <div>
-        <p className="text-sm font-medium text-[#142238]">{label}</p>
-        <p className="text-xs text-[#647082] mt-0.5 leading-relaxed">{description}</p>
+        <p className="text-sm font-medium text-[#142238] dark:text-white">{label}</p>
+        <p className="text-xs text-[#647082] dark:text-[#96A9C3] mt-0.5 leading-relaxed">{description}</p>
       </div>
       <SwitchPrimitive.Root
         checked={checked}
@@ -56,7 +56,7 @@ function ToggleRow({
         aria-label={label}
         className={cn(
           'w-10 h-6 rounded-full transition-colors relative shrink-0 cursor-pointer',
-          checked ? 'bg-[#FF6B61]' : 'bg-[#D2D9E5]'
+          checked ? 'bg-[#FF6B61]' : 'bg-[#D2D9E5] dark:bg-[#2C415F]'
         )}
       >
         <SwitchPrimitive.Thumb
@@ -115,8 +115,8 @@ export function SettingsView() {
                   className={cn(
                     'flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-left cursor-pointer',
                     active
-                      ? 'bg-[#142238] text-white'
-                      : 'text-[#4B5668] hover:bg-[#F2F4F8] hover:text-[#142238]'
+                      ? 'bg-[#142238] text-white dark:bg-[#20334D]'
+                      : 'text-[#4B5668] hover:bg-[#F2F4F8] hover:text-[#142238] dark:text-[#B5C4D8] dark:hover:bg-[#1B2C45] dark:hover:text-white'
                   )}
                 >
                   <Icon className={cn('w-4 h-4 shrink-0', active ? 'text-[#FF6B61]' : 'text-[#8993A3]')} />
@@ -130,16 +130,16 @@ export function SettingsView() {
         <Card className="lg:col-span-9 p-6 space-y-5">
           {tab === 'profile' ? (
             <>
-              <div className="flex items-center gap-4 pb-5 border-b border-[#EDF0F5]">
+              <div className="flex items-center gap-4 pb-5 border-b border-[#EDF0F5] dark:border-[#263954]">
                 <img
                   src="/images/avatar-marketing-lead.jpg"
                   alt="Amaka Okafor"
                   referrerPolicy="no-referrer"
-                  className="w-16 h-16 rounded-2xl object-cover border border-[#E4E8EF]"
+                  className="w-16 h-16 rounded-2xl object-cover border border-[#E4E8EF] dark:border-[#2C415F]"
                 />
                 <div>
-                  <h2 className="font-display text-base font-semibold text-[#142238]">{fullName}</h2>
-                  <p className="text-xs text-[#647082]">Workspace Owner · Lagos, Nigeria</p>
+                  <h2 className="font-display text-base font-semibold text-[#142238] dark:text-white">{fullName}</h2>
+                  <p className="text-xs text-[#647082] dark:text-[#96A9C3]">Workspace Owner · Lagos, Nigeria</p>
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -152,7 +152,7 @@ export function SettingsView() {
                   <TextInput id="set-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
               </div>
-              <div className="flex justify-end pt-3 border-t border-[#EDF0F5]">
+              <div className="flex justify-end pt-3 border-t border-[#EDF0F5] dark:border-[#263954]">
                 <Button variant="primary" onClick={() => handleSave('Profile')}>Save profile</Button>
               </div>
             </>
@@ -161,8 +161,8 @@ export function SettingsView() {
           {tab === 'organization' ? (
             <>
               <div>
-                <h2 className="font-display text-base font-semibold text-[#142238]">Organization Details</h2>
-                <p className="text-xs text-[#647082] mt-0.5">Shown on client report headers and shared workspaces.</p>
+                <h2 className="font-display text-base font-semibold text-[#142238] dark:text-white">Organization Details</h2>
+                <p className="text-xs text-[#647082] dark:text-[#96A9C3] mt-0.5">Shown on client report headers and shared workspaces.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -180,7 +180,7 @@ export function SettingsView() {
                   </SelectInput>
                 </div>
               </div>
-              <div className="flex justify-end pt-3 border-t border-[#EDF0F5]">
+              <div className="flex justify-end pt-3 border-t border-[#EDF0F5] dark:border-[#263954]">
                 <Button variant="primary" onClick={() => handleSave('Organization')}>Save organization</Button>
               </div>
             </>
@@ -189,10 +189,10 @@ export function SettingsView() {
           {tab === 'brand' ? (
             <>
               <div>
-                <h2 className="font-display text-base font-semibold text-[#142238]">
+                <h2 className="font-display text-base font-semibold text-[#142238] dark:text-white">
                   Brand Preferences · {selectedBrand.name}
                 </h2>
-                <p className="text-xs text-[#647082] mt-0.5">Default voice, scheduling window, and hashtag guidance.</p>
+                <p className="text-xs text-[#647082] dark:text-[#96A9C3] mt-0.5">Default voice, scheduling window, and hashtag guidance.</p>
               </div>
               <div>
                 <FieldLabel htmlFor="brand-voice">Voice &amp; tone guidelines</FieldLabel>
@@ -202,7 +202,7 @@ export function SettingsView() {
                 <FieldLabel htmlFor="brand-aud">Target audience summary</FieldLabel>
                 <TextInput id="brand-aud" defaultValue={selectedBrand.targetAudience} />
               </div>
-              <div className="flex justify-end pt-3 border-t border-[#EDF0F5]">
+              <div className="flex justify-end pt-3 border-t border-[#EDF0F5] dark:border-[#263954]">
                 <Button variant="primary" onClick={() => handleSave('Brand')}>Save preferences</Button>
               </div>
             </>
@@ -211,8 +211,8 @@ export function SettingsView() {
           {tab === 'notifications' ? (
             <>
               <div>
-                <h2 className="font-display text-base font-semibold text-[#142238]">Notification Rules</h2>
-                <p className="text-xs text-[#647082] mt-0.5">Control which workspace alerts appear in your bell menu and email.</p>
+                <h2 className="font-display text-base font-semibold text-[#142238] dark:text-white">Notification Rules</h2>
+                <p className="text-xs text-[#647082] dark:text-[#96A9C3] mt-0.5">Control which workspace alerts appear in your bell menu and email.</p>
               </div>
               <div>
                 <ToggleRow
@@ -234,7 +234,7 @@ export function SettingsView() {
                   onCheckedChange={setNotifWeekly}
                 />
               </div>
-              <div className="flex justify-end pt-3 border-t border-[#EDF0F5]">
+              <div className="flex justify-end pt-3 border-t border-[#EDF0F5] dark:border-[#263954]">
                 <Button variant="primary" onClick={() => handleSave('Notification')}>Save notifications</Button>
               </div>
             </>
@@ -243,8 +243,8 @@ export function SettingsView() {
           {tab === 'security' ? (
             <>
               <div>
-                <h2 className="font-display text-base font-semibold text-[#142238]">Security</h2>
-                <p className="text-xs text-[#647082] mt-0.5">Demo controls only — actual auth is managed by the backend service.</p>
+                <h2 className="font-display text-base font-semibold text-[#142238] dark:text-white">Security</h2>
+                <p className="text-xs text-[#647082] dark:text-[#96A9C3] mt-0.5">Demo controls only — actual auth is managed by the backend service.</p>
               </div>
               <ToggleRow
                 label="Two-factor authentication preview"
@@ -252,7 +252,7 @@ export function SettingsView() {
                 checked={twoFactor}
                 onCheckedChange={setTwoFactor}
               />
-              <div className="pt-3 border-t border-[#EDF0F5] flex flex-wrap items-center justify-between gap-2 text-xs text-[#647082]">
+              <div className="pt-3 border-t border-[#EDF0F5] dark:border-[#263954] flex flex-wrap items-center justify-between gap-2 text-xs text-[#647082] dark:text-[#96A9C3]">
                 <span>Active session: Chrome on macOS · Lagos, Nigeria (Demo)</span>
                 <Button variant="outline" size="sm" onClick={() => handleSave('Security')}>
                   Review sessions
@@ -264,8 +264,8 @@ export function SettingsView() {
           {tab === 'preferences' ? (
             <>
               <div>
-                <h2 className="font-display text-base font-semibold text-[#142238]">Regional Preferences</h2>
-                <p className="text-xs text-[#647082] mt-0.5">Defaults for calendar timestamps and billing display.</p>
+                <h2 className="font-display text-base font-semibold text-[#142238] dark:text-white">Regional Preferences</h2>
+                <p className="text-xs text-[#647082] dark:text-[#96A9C3] mt-0.5">Defaults for calendar timestamps and billing display.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -286,7 +286,7 @@ export function SettingsView() {
                   </SelectInput>
                 </div>
               </div>
-              <div className="flex justify-end pt-3 border-t border-[#EDF0F5]">
+              <div className="flex justify-end pt-3 border-t border-[#EDF0F5] dark:border-[#263954]">
                 <Button variant="primary" onClick={() => handleSave('Regional')}>Save preferences</Button>
               </div>
             </>

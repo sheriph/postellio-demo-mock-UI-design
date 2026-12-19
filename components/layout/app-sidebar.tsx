@@ -42,7 +42,9 @@ function SidebarGroup({
       <ul className="space-y-0.5">
         {items.map((item) => {
           const isActive =
-            item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            item.href === '/dashboard'
+              ? pathname === '/dashboard' || pathname === '/'
+              : pathname.startsWith(item.href);
           const Icon = item.icon;
           const showBadge = item.badgeCountKey === 'inbox' && unreadInboxCount > 0;
 
@@ -127,7 +129,7 @@ export function AppSidebar({
         )}
       >
         <Link
-          href="/"
+          href="/dashboard"
           onClick={onNavigate}
           className="flex items-center gap-2.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B61] rounded-lg"
         >

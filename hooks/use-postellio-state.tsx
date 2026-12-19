@@ -52,6 +52,10 @@ interface PostellioContextValue {
   toggleSidebarCollapsed: () => void;
   currentPlanId: 'starter' | 'growth' | 'agency';
   setCurrentPlanId: (planId: 'starter' | 'growth' | 'agency') => void;
+  isAuthenticated: boolean;
+  demoUserEmail: string | null;
+  signInDemo: (email?: string) => void;
+  signOutDemo: () => void;
 }
 
 const PostellioContext = createContext<PostellioContextValue | null>(null);
@@ -66,6 +70,8 @@ export function PostellioProvider({ children }: { children: React.ReactNode }) {
   const [activities, setActivities] = useState<ActivityItem[]>(MOCK_ACTIVITIES);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const [currentPlanId, setCurrentPlanId] = useState<'starter' | 'growth' | 'agency'>('growth');
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [demoUserEmail, setDemoUserEmail] = useState<string | null>(null);
 
   const selectedBrand = useMemo(
     () => brands.find((b) => b.id === selectedBrandId) ?? brands[0],
@@ -287,6 +293,16 @@ export function PostellioProvider({ children }: { children: React.ReactNode }) {
     setSidebarCollapsed((prev) => !prev);
   }, []);
 
+  const signInDemo = useCallback((email?: string) => {
+    setIsAuthenticated(true);
+    setDemoUserEmail(email?.trim() || 'amaka@postellio.example.com');
+  }, []);
+
+  const signOutDemo = useCallback(() => {
+    setIsAuthenticated(false);
+    setDemoUserEmail(null);
+  }, []);
+
   const value = useMemo<PostellioContextValue>(
     () => ({
       brands,
@@ -317,6 +333,10 @@ export function PostellioProvider({ children }: { children: React.ReactNode }) {
       toggleSidebarCollapsed,
       currentPlanId,
       setCurrentPlanId,
+      isAuthenticated,
+      demoUserEmail,
+      signInDemo,
+      signOutDemo,
     }),
     [
       brands,
@@ -345,6 +365,10 @@ export function PostellioProvider({ children }: { children: React.ReactNode }) {
       sidebarCollapsed,
       toggleSidebarCollapsed,
       currentPlanId,
+      isAuthenticated,
+      demoUserEmail,
+      signInDemo,
+      signOutDemo,
     ]
   );
 
