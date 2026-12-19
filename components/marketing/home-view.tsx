@@ -26,6 +26,7 @@ import { PlatformLabel } from '@/components/shared/platform-badge';
 import { PricingCards } from '@/components/marketing/pricing-cards';
 import { FaqAccordion } from '@/components/marketing/faq-accordion';
 import { ContactForm } from '@/components/marketing/contact-form';
+import { HowItWorksSection } from '@/components/marketing/how-it-works-section';
 import {
   CONTACT_ADDRESS,
   CONTACT_EMAIL_PLACEHOLDER,
@@ -51,6 +52,7 @@ const SHOWCASE_TABS = [
     description:
       'Review scheduled posts, performance trends, upcoming queue items, and channel breakdowns inside a single workspace built for calm daily execution.',
     src: '/images/showcase-overview.png',
+    mobileSrc: '/images/showcase-overview-mobile.png',
     alt: 'Postellio dashboard overview showing performance metrics, trend chart, and upcoming posts',
   },
   {
@@ -60,6 +62,7 @@ const SHOWCASE_TABS = [
     description:
       'Switch between month, week, and day views, spot content gaps early, and reschedule campaigns across channels without losing context.',
     src: '/images/showcase-calendar.png',
+    mobileSrc: '/images/showcase-calendar-mobile.png',
     alt: 'Postellio visual content calendar displaying scheduled posts across social channels',
   },
   {
@@ -69,37 +72,10 @@ const SHOWCASE_TABS = [
     description:
       'Select target platforms, attach campaign media, pick a schedule slot, and check live channel previews before anything enters your queue.',
     src: '/images/showcase-publishing.png',
+    mobileSrc: '/images/showcase-publishing-mobile.png',
     alt: 'Postellio publishing composer with platform selector, caption editor, and live preview',
   },
 ] as const;
-
-const WORKFLOW_STEPS = [
-  {
-    step: '01',
-    title: 'Create your brand workspace',
-    description: 'Set up an isolated space for your business or each client brand you manage.',
-  },
-  {
-    step: '02',
-    title: 'Connect social accounts',
-    description: 'Link Facebook, Instagram, TikTok, LinkedIn, and YouTube profiles where supported.',
-  },
-  {
-    step: '03',
-    title: 'Draft and schedule content',
-    description: 'Compose posts, preview captions, and slot campaigns into your visual publishing calendar.',
-  },
-  {
-    step: '04',
-    title: 'Manage incoming conversations',
-    description: 'Review and reply to messages from connected channels in one organized inbox.',
-  },
-  {
-    step: '05',
-    title: 'Track results and share reports',
-    description: 'Spot what resonates across platforms and prepare clear summaries for stakeholders.',
-  },
-];
 
 const BENEFITS = [
   {
@@ -219,15 +195,23 @@ export function HomeView() {
                   </span>
                   <span className="w-8" aria-hidden="true" />
                 </div>
-                <div className="relative aspect-[16/10] w-full bg-[#F7F8FA] dark:bg-[#0D1626]">
+                <div className="relative aspect-[390/844] w-full bg-[#F7F8FA] dark:bg-[#0D1626] sm:aspect-[16/10]">
+                  <Image
+                    src="/images/showcase-overview-mobile.png"
+                    alt="Postellio dashboard workspace preview"
+                    fill
+                    sizes="100vw"
+                    referrerPolicy="no-referrer"
+                    className="object-cover object-top sm:hidden"
+                  />
                   <Image
                     src="/images/showcase-overview.png"
                     alt="Postellio dashboard workspace preview"
-                    width={1440}
-                    height={900}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                     priority
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-top"
+                    className="hidden object-cover object-top sm:block"
                   />
                 </div>
               </div>
@@ -421,37 +405,8 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* How It Works — 5 Steps */}
-      <section
-        id="how-it-works"
-        className="scroll-mt-16 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
-      >
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B61]">
-            How It Works
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#142238] sm:text-4xl dark:text-white">
-            From setup to scheduled campaigns in five clear steps
-          </h2>
-        </div>
-
-        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {WORKFLOW_STEPS.map((item) => (
-            <li
-              key={item.step}
-              className="flex flex-col rounded-2xl border border-[#E4E8EF] bg-white p-6 dark:border-[#263954] dark:bg-[#101C2F]"
-            >
-              <span className="font-mono text-xs font-semibold text-[#FF6B61]">{item.step}</span>
-              <h3 className="mt-3 font-display text-base font-semibold text-[#142238] dark:text-white">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#5F6B7E] dark:text-[#96A9C3]">
-                {item.description}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      {/* How It Works — interactive stepper with live product preview */}
+      <HowItWorksSection />
 
       {/* Product Showcase — Real Browser Screenshots */}
       <section
@@ -516,14 +471,22 @@ export function HomeView() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="relative aspect-[16/10] w-full bg-[#F7F8FA]">
+            <div className="relative aspect-[390/844] w-full bg-[#F7F8FA] sm:aspect-[16/10]">
+              <Image
+                src={currentShowcase.mobileSrc}
+                alt={currentShowcase.alt}
+                fill
+                sizes="100vw"
+                referrerPolicy="no-referrer"
+                className="object-cover object-top sm:hidden"
+              />
               <Image
                 src={currentShowcase.src}
                 alt={currentShowcase.alt}
-                width={1440}
-                height={900}
+                fill
+                sizes="(min-width: 1024px) 70vw, 100vw"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-top"
+                className="hidden object-cover object-top sm:block"
               />
             </div>
           </div>
@@ -601,9 +564,9 @@ export function HomeView() {
         <FaqAccordion />
       </section>
 
-      {/* Combined About & Contact Section */}
+      {/* Combined Company Section */}
       <section
-        id="about-contact"
+        id="company"
         className="scroll-mt-16 border-t border-[#E4E8EF] bg-white py-20 dark:border-[#20334D] dark:bg-[#101C2F]"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -611,7 +574,7 @@ export function HomeView() {
             <div className="lg:col-span-5 space-y-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#FF6B61]">
-                  About & Contact
+                  Company
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#142238] sm:text-4xl dark:text-white text-balance">
                   Built in Lagos for teams managing brands everywhere
@@ -711,8 +674,8 @@ export function HomeView() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
-              href="#about-contact"
-              onClick={(e) => scrollToSection(e, 'about-contact')}
+              href="#company"
+              onClick={(e) => scrollToSection(e, 'company')}
               className="inline-flex h-12 items-center rounded-lg border border-white/25 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Talk to Us

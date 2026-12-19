@@ -128,14 +128,11 @@ export function OverviewView() {
           <BrandAvatar brand={selectedBrand} size="lg" className="hidden sm:inline-flex" />
           <div className="min-w-0">
             <p className="text-xs font-medium text-[#6C7789] dark:text-[#96A9C3]">
-              Saturday, December 19, 2026 · {selectedBrand.location} · Africa/Lagos
+              Saturday, December 19, 2026
             </p>
             <h1 className="font-display text-2xl sm:text-[28px] font-semibold tracking-tight text-[#142238] dark:text-white mt-1 text-balance">
               Good morning, Amaka — here is {selectedBrand.name}
             </h1>
-            <p className="text-sm text-[#5F6B7E] dark:text-[#B5C4D8] mt-1 max-w-2xl">
-              {selectedBrand.tagline} Review scheduled posts, account health, and cross-channel momentum.
-            </p>
           </div>
         </div>
 

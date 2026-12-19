@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Mail, MapPin, Send } from 'lucide-react';
+import { ThemeToggle } from '@/components/shared/theme-toggle';
 import {
   APP_COPYRIGHT_YEAR,
   CONTACT_ADDRESS,
@@ -17,7 +18,7 @@ const PRODUCT_LINKS = [
 
 const COMPANY_LINKS = [
   { href: '/#faq', label: 'FAQ' },
-  { href: '/#about-contact', label: 'About & Contact' },
+  { href: '/#company', label: 'Company' },
   { href: '/login', label: 'Sign In' },
   { href: '/register', label: 'Create Account' },
 ];
@@ -125,9 +126,12 @@ export function MarketingFooter() {
           <p className="text-xs text-[#647082] dark:text-[#96A9C3]">
             © {APP_COPYRIGHT_YEAR} Postellio. Operated by {OPERATOR_LEGAL_NAME}.
           </p>
-          <p className="text-xs text-[#647082] dark:text-[#96A9C3]">
-            {CONTACT_ADDRESS} · Frontend preview using local sample data.
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="text-xs text-[#647082] dark:text-[#96A9C3]">
+              {CONTACT_ADDRESS} · Frontend preview using local sample data.
+            </p>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </footer>

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ArrowRight, Menu, Send, X } from 'lucide-react';
-import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { usePostellio } from '@/hooks/use-postellio-state';
 import { cn } from '@/lib/utils';
 
@@ -14,7 +13,7 @@ const NAV_LINKS = [
   { href: '/#how-it-works', hash: '#how-it-works', label: 'How It Works' },
   { href: '/#pricing', hash: '#pricing', label: 'Pricing' },
   { href: '/#faq', hash: '#faq', label: 'FAQ' },
-  { href: '/#about-contact', hash: '#about-contact', label: 'About & Contact' },
+  { href: '/#company', hash: '#company', label: 'Company' },
 ];
 
 export function MarketingLogo({ className }: { className?: string }) {
@@ -79,7 +78,6 @@ export function MarketingHeader() {
         </div>
 
         <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <ThemeToggle />
           {isAuthenticated ? (
             <Link
               href="/dashboard"
@@ -108,7 +106,6 @@ export function MarketingHeader() {
         </div>
 
         <div className="flex items-center gap-2 md:hidden shrink-0">
-          <ThemeToggle />
           <DialogPrimitive.Root open={mobileOpen} onOpenChange={setMobileOpen}>
             <DialogPrimitive.Trigger asChild>
               <button
